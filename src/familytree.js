@@ -67,7 +67,7 @@ const alexisD = tree.addChild(noveyC, 'alexisD', 'Alexis D', ['famA']);
 const katieR = tree.addChild(alexisD, 'katieR', 'Katie R', ['famA']);
 const edie = tree.addChild(katieR, 'edie', 'Edie', ['famA']);
 const ryanM = tree.addChild(edie, 'ryanM', 'Ryan M', ['famA']);
-const savannahW = tree.addChild(edie, 'savannahW, Savannah W', ['famA']);
+const savannahW = tree.addChild(edie, 'savannahW', 'Savannah W', ['famA']);
 const angelica = tree.addChild(ryanM, 'angelica', 'Angelica', ['famA']);
 const emilyB = tree.addChild(angelica, 'emilyB', 'Emily B', ['famA']);
 
@@ -81,12 +81,12 @@ const cheyenne = tree.addChild(eileenW, 'cheyenne', 'Cheyenne', ['famA']);
 // famf
 const lexiG = tree.addChild(josephineS, 'lexiG', 'Lexi G', ['famf']);
 const emmaN = tree.addChild(lexiG, 'emmaN', 'Emma N', ['famf']);
-const maggieC = tree.addChild(emmaN, 'maggieC', 'MaggieC', ['famf']);
+const maggieC = tree.addChild(emmaN, 'maggieC', 'Maggie C', ['famf']);
 const emilyV = tree.addChild(maggieC, 'emilyV', 'Emily V', ['famf']);
 const kendraS = tree.addChild(emmaN, 'kendraS', 'Kendra S', ['famf']);
 const daniella = tree.addChild(kendraS, 'daniella', 'Daniella', ['famf']);
 
-const jaxH = tree.addChild(daniella, 'jaxH', 'Jax H', ['famf']);
+const jaxH = tree.addChild(kendraS, 'jaxH', 'Jax H', ['famf']);
 const bree = tree.addChild(jaxH, 'bree', 'Bree', ['famf']);
 const ellaD = tree.addChild(jaxH, 'ellaD', 'Ella D', ['famf']);
 
@@ -95,7 +95,7 @@ const sophiaM = tree.addChild(sophia, 'sophiaM', 'Sophia M', ['famf']);
 const kristenE = tree.addChild(sophiaM, 'kristenE', 'Kristen E', ['famf']);
 const isabellaM = tree.addChild(kristenE, 'isabellaM', 'Isabella M', ['famf']);
 const myaS = tree.addChild(isabellaM, 'myaS', 'Mya S', ['famf']);
-const emiU = tree.addChild(myaS, 'emiU', 'Emi u', ['famf']);
+const emiU = tree.addChild(myaS, 'emiU', 'Emi U', ['famf']);
 const jordanH = tree.addChild(emiU, 'jordanH', 'Jordan H', ['famf']);
 const carysC = tree.addChild(jordanH, 'carysC', 'Carys C', ['famf']);
 const anneka = tree.addChild(carysC, 'anneka', 'Anneka', ['famf']);
@@ -117,24 +117,32 @@ const mckennaE = tree.addChild(meganBdumptruck, 'mckennaE', 'McKenna E', ['dumpt
 const kayaW = tree.addChild(meganBdumptruck, 'kayaW', 'Kaya W', ['dumptruck fam']);
 const zoeI = tree.addChild(kayaW, 'zoeI', 'Zoe I', ['dumptruck fam']);
 
-const rishikaK = tree.addChild(nadineM, 'rishikaK', 'RishikaK', ['dumptruck fam']);
+const rishikaK = tree.addChild(nadineM, 'rishikaK', 'Rishika K', ['dumptruck fam']);
 const natasjaH = tree.addChild(rishikaK, 'natasjaH', 'Natasja H', ['dumptruck fam']);
-const haley = tree.addChild(natasjaH, 'haley', 'Haley R', ['dumptruck fam']);
+const haley = tree.addChild(rishikaK, 'haley', 'Haley R', ['dumptruck fam']);
 const evaI = tree.addChild(haley, 'evaI', 'Eva I', ['dumptruck fam']);
 
 const hannahR = tree.addChild(rishikaK, 'hannahR', 'Hannah R', ['dumptruck fam']);
 const ikumiM = tree.addChild(hannahR, 'ikumiM', 'Ikumi M', ['dumptruck fam']);
-const ceceC = tree.addChild(ikumiM, 'ceceC', 'Cece C', ['dumptruck fam']);
+const ceceC = tree.addChild(hannahR, 'ceceC', 'Cece C', ['dumptruck fam']);
 const catH = tree.addChild(ceceC, 'catH', 'Cat H', ['dumptruck fam']);
 const fionaW = tree.addChild(catH, 'fionaW', 'Fiona W', ['dumptruck fam']);
-const kylie = tree.addChild(fionaW, 'asilla', 'Asilla', ['dumptruck fam']);
+const kylie = tree.addChild(fionaW, 'kylie', 'Kylie', ['dumptruck fam']);
+
+// famf x dumptruck fam 
+const mZoeMya = tree.marry(zoeI, myaS);
+const aceR = tree.addChild(mZoeMya, 'aceR', 'Ace R', ['famf', 'dumptruck fam']);
+const erinD = tree.addChild(aceR, 'erinD', 'Erin Davis', ['famf', 'dumptruck fam']);
+const kassieH = tree.addChild(erinD, 'kassieH', 'Kassie H', ['famf', 'dumptruck fam']);
+const eliana = tree.addChild(kassieH, 'eliana', 'Eliana', ['famf', 'dumptruck fam']);
+const lillyH = tree.addChild(eliana, 'lillyH', 'Lilly H', ['famf', 'dumptruck fam']);
 
 // right matriarchs
 const ailinh = tree.add('ai-linh', 'Ai-linh', ['dumptruck fam']);
 const abbyW = tree.addChild(ailinh, 'abbyW', 'Abby W', ['dumptruck fam']);
 const annaH = tree.addChild(abbyW, 'annaH', 'annaH', ['dumptruck fam']);
 const belenZ = tree.addChild(annaH, 'belenZ', 'Belen Z', ['dumptruck fam']);
-const meyaH = tree.addChild(belenZ, 'annaH', 'annaH', ['dumptruck fam']);
+const moyaH = tree.addChild(belenZ, 'moyaH', 'Moya H', ['dumptruck fam']);
 
 const yasmin = tree.addChild(ailinh, 'yasmin', 'Yasmin', ['dumptruck fam']);
 
@@ -156,7 +164,10 @@ const eliseG = tree.addChild(elyseG, 'eliseG', 'Elise G', ['dumptruck fam']);
 const chongjiu = tree.addChild(camM, 'chongjiu', 'Chongjiu', ['dumptruck fam']);
 const charlotteT = tree.addChild(camM, 'charlotteT', 'Charlotte T', ['dumptruck fam']);
 const adriannaA = tree.addChild(charlotteT, 'adriannaA', 'Adrianna A', ['dumptruck fam']);
-const desareeH = tree.addChild(adriannaA, 'desareeH', 'desareeH', ['dumptruck fam']);
+const desareeH = tree.addChild(adriannaA, 'desareeH', 'Desaree H', ['dumptruck fam']);
+
+const mAdriannaChristiana = tree.marry(adriannaA, christinaA);
+const laurenW = tree.addChild(mAdriannaChristiana, 'laurenW', 'Lauren W', ['dumptruck fam']);
 
 const audreyK = tree.addChild(mlillieDHaileyR, 'audreyK', 'Audrey K', ['dumptruck fam']);
 const jordynD = tree.addChild(mlillieDHaileyR, 'jordynD', 'Jordyn D', ['dumptruck fam']);
@@ -174,7 +185,7 @@ const rebeccaG = tree.addChild(gauriD, 'rebeccaG', 'Rebecca G', ['dumptruck fam'
 const sophieD = tree.addChild(rebeccaG, 'sophieD', 'Sophie D', ['dumptruck fam']);
 const caitlinN = tree.addChild(sophieD, 'caitlinN', 'Caitlin N', ['dumptruck fam']);
 const asia = tree.addChild(caitlinN, 'asia', 'Asia', ['dumptruck fam']);
-const heidiL = tree.addChild(asia, 'heidiL', 'heidiL', ['dumptruck fam']);
+const heidiL = tree.addChild(asia, 'heidiL', 'Heidi L', ['dumptruck fam']);
 
 const ellaDirkx = tree.add('ellaDirkx', 'ellaDirkx');
 const aliseP = tree.addChild(ellaDirkx, 'aliseP', 'Alise P', ['dumptruck fam']);
@@ -183,6 +194,9 @@ const celineM = tree.addChild(aliseP, 'celineM', 'Celine M', ['dumptruck fam']);
 const mEllaDirkxSophieD = tree.marry(ellaDirkx, sophieD);
 const ellaBu = tree.addChild(mEllaDirkxSophieD, 'ellaBu', 'Ella Bu', ['dumptruck fam']);
 
+const mJordanNatasja = tree.marry(jordanM, natasjaH);
+const lydiaJ = tree.addChild(mJordanNatasja, 'lydiaJ', 'Lydia J', ['dumptruck fam']);
+
 // dumptruck fam x fam f
 const mAnnekaCeline = tree.marry(anneka, celineM);
 const scarlett = tree.addChild(mAnnekaCeline, 'scarlett', 'Scarlett', ['dumptruck fam', 'famf']);
@@ -190,31 +204,31 @@ const gemma = tree.addChild(scarlett, 'gemma', 'Gemma', ['dumptruck fam', 'famf'
 const blake = tree.addChild(scarlett, 'blake', 'Blake', ['dumptruck fam', 'famf']);
 
 // pink family
-const fionaT = tree.add('fionaT', 'fionaT', ['pink famkly']);
-const kiaraS = tree.addChild(fionaT, 'kiaraS', 'Kiara S', ['pink famkly']);
-const kayleenG = tree.addChild(kiaraS, 'kayleenG', 'Kayleen G', ['pink famkly']);
-const mariaN = tree.addChild(kayleenG, 'mariaN', 'Maria N', ['pink famkly']);
-const mariannaOW = tree.addChild(mariaN, 'mariannaOW', 'Marianna O.W.', ['pink famkly']);
+const fionaT = tree.add('fionaT', 'fionaT', ['pink family']);
+const kiaraS = tree.addChild(fionaT, 'kiaraS', 'Kiara S', ['pink family']);
+const kayleenG = tree.addChild(kiaraS, 'kayleenG', 'Kayleen G', ['pink family']);
+const mariaN = tree.addChild(kayleenG, 'mariaN', 'Maria N', ['pink family']);
+const mariannaOW = tree.addChild(mariaN, 'mariannaOW', 'Marianna O.W.', ['pink family']);
 
-const aylinP = tree.addChild(kayleenG, 'aylinP', 'Aylin P', ['pink famkly']);
-const cjA = tree.addChild(aylinP, 'cjA', 'CJ A', ['pink famkly']);
-const miaB = tree.addChild(cjA, 'miaB', 'Mia B', ['pink famkly']);
-const maliaC = tree.addChild(miaB, 'maliaC', 'Malia C', ['pink famkly']);
-const elia = tree.addChild(maliaC, 'elia', 'Elia', ['pink famkly']);
+const aylinP = tree.addChild(kayleenG, 'aylinP', 'Aylin P', ['pink family']);
+const cjA = tree.addChild(aylinP, 'cjA', 'CJ A', ['pink family']);
+const miaB = tree.addChild(cjA, 'miaB', 'Mia B', ['pink family']);
+const maliaC = tree.addChild(miaB, 'maliaC', 'Malia C', ['pink family']);
+const elia = tree.addChild(maliaC, 'elia', 'Elia', ['pink family']);
 
-const anaU = tree.addChild(cjA, 'anaU', 'Ana U', ['pink famkly']);
-const liljaP = tree.addChild(anaU, 'liljaP', 'Lilja P', ['pink famkly']);
+const anaU = tree.addChild(cjA, 'anaU', 'Ana U', ['pink family']);
+const liljaP = tree.addChild(anaU, 'liljaP', 'Lilja P', ['pink family']);
 
-const thandiC = tree.addChild(anaU, 'thandiC', 'Thandi C', ['pink famkly']);
-const saraQ = tree.addChild(thandiC, 'saraQ', 'Sara Q', ['pink famkly']);
-const sarahB = tree.addChild(thandiC, 'sarahB', 'Sarah B', ['pink famkly']);
-const aurora = tree.addChild(sarahB, 'aurora', 'Aurora', ['pink famkly']);
-const diana = tree.addChild(aurora, 'diana', 'Diana', ['pink famkly']);
+const thandiC = tree.addChild(anaU, 'thandiC', 'Thandi C', ['pink family']);
+const saraQ = tree.addChild(thandiC, 'saraQ', 'Sara Q', ['pink family']);
+const sarahB = tree.addChild(thandiC, 'sarahB', 'Sarah B', ['pink family']);
+const aurora = tree.addChild(sarahB, 'aurora', 'Aurora', ['pink family']);
+const diana = tree.addChild(aurora, 'diana', 'Diana', ['pink family']);
 
-const aaryaaB = tree.addChild(anaU, 'aaryaaB', 'Aaryaa B', ['pink famkly']);
-const jayden = tree.addChild(aaryaaB, 'jayden', 'Jayden', ['pink famkly']);
-const charis = tree.addChild(jayden, 'charis', 'Charis', ['pink famkly']);
-const kaycie = tree.addChild(charis, 'kaycie', 'Kaycie', ['pink famkly']);
+const aaryaaB = tree.addChild(anaU, 'aaryaaB', 'Aaryaa B', ['pink family']);
+const jayden = tree.addChild(aaryaaB, 'jayden', 'Jayden', ['pink family']);
+const charis = tree.addChild(jayden, 'charis', 'Charis', ['pink family']);
+const kaycie = tree.addChild(charis, 'kaycie', 'Kaycie', ['pink family']);
 
 // dumptruck fam x pink family
 const mHannahAaryaa = tree.marry(hannahB, aaryaaB);
@@ -294,10 +308,15 @@ const mansiL = tree.addChild(eleanor, 'mansiL', 'Mansi L', ['famB']);
 
 const isabellaG = tree.addChild(angie, 'isabellaG', 'Isabella G', ['famB']);
 const isaL = tree.addChild(isabellaG, 'isaL', 'Isa L', ['famB']);
-const helenG = tree.addChild(isaL, 'helenG', 'Helen G', ['famB']);
+const helenG = tree.addChild(isabellaG, 'helenG', 'Helen G', ['famB']);
+
+// famB x dumptruck fam
+const mChongjiuHelen = tree.marry(chongjiu, helenG);
+const jinhua = tree.addChild(mChongjiuHelen, 'jinhua', 'Jinhua', ['famB', 'dumptruck fam']);
+const badriaK = tree.addChild(mChongjiuHelen, 'badriaK', 'Badria K', ['famB', 'dumptruck fam']);
 
 // famB x tequila fam
-const mZoeIsa = tree.marry(zoeL, isaL);
+const mZoeIsa = tree.marry(zoeN, isaL);
 const saraP = tree.addChild(mZoeIsa, 'saraP', 'Sara P', ['famB', 'tequila fam']);
 const shizuka = tree.addChild(mZoeIsa, 'shizuka', 'Shizuka', ['famB', 'tequila fam']);
 
@@ -354,7 +373,7 @@ const sydneyK = tree.addChild(lilyH, 'sydneyK', 'Sydney K', ['sab family']);
 const amandaM = tree.addChild(sydneyK, 'amandaM', 'Amanda M', ['sab family']);
 
 const kaiya = tree.addChild(sydneyK, 'kaiya', 'Kaiya', ['sab family']);
-const teagan = tree.addChild(kaiya, 'teagan', 'teagan', ['sab family']);
+const teagan = tree.addChild(kaiya, 'teagan', 'Teagan', ['sab family']);
 const marycarla = tree.addChild(kaiya, 'marycarla', 'MaryCarla', ['sab family']);
 const paigeP = tree.addChild(kaiya, 'paigeP', 'Paige P', ['sab family']);
 const elizabethC = tree.addChild(kaiya, 'elizabethC', 'Elizabeth C', ['sab family']);
@@ -374,7 +393,7 @@ const hannahT = tree.add('hannahT', 'Hannah T', ['tea family']);
 const mirandaR = tree.addChild(hannahT, 'mirandaR', 'Miranda R', ['tea family']);
 const kaitlinN = tree.addChild(hannahT, 'kaitlinN', 'Kaitlin N', ['tea family']);
 const alyssaS = tree.addChild(hannahT, 'alyssaS', 'Alyssa S', ['tea family']);
-const jessieK = tree.addChild('jessieK', 'Jessie K', ['tea family']);
+const jessieK = tree.addChild(alyssaS, 'jessieK', 'Jessie K', ['tea family']);
 
 const christinaG = tree.addChild(jessieK, 'christinaG', 'Christina G', ['tea family']);
 const ahnnah = tree.addChild(jessieK, 'ahnnah', 'Ahnnah', ['tea family']);
@@ -414,6 +433,27 @@ const katieM = tree.addChild(meghan, 'katieM', 'katieM', ['tea family']);
 const valerie = tree.addChild(katieM, 'valerie', 'Valerie', ['tea family']);
 const ashley = tree.addChild(katieM, 'ashley', 'Ashley', ['tea family']);
 
+// tea familiy x dumptruck fam 
+const mLydiaCaroline = tree.marry(lydiaJ, carolineC);
+const jasmineJ = tree.addChild(mLydiaCaroline, 'jasmineJ', "Jasmine J", ['tea family', 'dumptruck fam']);
+const biancaE = tree.addChild(mLydiaCaroline, 'biancaE', 'Bianca E', ['tea family', 'dumptruck fam'])
+const jayrinX = tree.addChild(jasmineJ, 'jayrinX', "Jayrin X", ['tea family', 'dumptruck fam']);
+const haileyC = tree.addChild(jayrinX, 'haileyC', "Hailey C", ['tea family', 'dumptruck fam']);
+
+const mBiancaAdrianna = tree.marry(biancaE, adriannaA);
+const helenM = tree.addChild(mBiancaAdrianna, 'helenM', 'Helen M', ['tea family', 'dumptruck fam']);
+const aaliyahK = tree.addChild(mBiancaAdrianna, 'aaliyahK', 'Aaliyah K', ['tea family', 'dumptruck fam']);
+
+// tea family x dumptruck fam x famf
+const mHaileyEliana = tree.marry(haileyC, eliana);
+const mariaH = tree.addChild(mHaileyEliana, 'mariaH', 'Maria H', ['tea family', 'dumptruck fam', 'famf']);
+
+// tea family x dumptruck fam x sab family
+const mHaileyAmanda = tree.marry(haileyC, amandaM);
+const maya = tree.addChild(mHaileyAmanda, 'maya', 'Maya', ['tea family', 'dumptruck fam', 'sab family']);
+const juliaBi = tree.addChild(maya, 'juliaBi', 'Julia B', ['tea family', 'dumptruck fam', 'sab family']);
+const elizabethR = tree.addChild(maya, 'elizabethR', 'Elizabeth R', ['tea family', 'dumptruck fam', 'sab family']);
+
 // aurora borealis family
 const samS = tree.addChild(mirandaR, 'samS', 'Sam S', ['aurora borealis family']);
 const shaniaJ = tree.addChild(samS, 'shaniaJ', 'shaniaJ', ['aurora borealis family']);
@@ -430,19 +470,19 @@ const taylorBes = tree.addChild(gretaM, 'taylorBes', 'Taylor Bes', ['aurora bore
 const beccaS = tree.addChild(jocelynL, 'beccaS', 'Becca S', ['aurora borealis family']);
 const natalieM = tree.addChild(beccaS, 'natalieM', 'Natalie M', ['aurora borealis family']);
 const courtney = tree.addChild(natalieM, 'courtney', 'Courtney', ['aurora borealis family']);
-const elsa = tree.addChild(natalieM, 'natalieM', 'Natalie M', ['aurora borealis family']);
+const elsa = tree.addChild(natalieM, 'elsa', 'Elsa', ['aurora borealis family']);
 const addi = tree.addChild(elsa, 'addi', 'Addi', ['aurora borealis family']);
 
 // TnT family
 const aviA = tree.addChild(heatherB, 'aviA', 'Avi A', ['T-n-T family']);
 const oliviaMy = tree.addChild(aviA, 'oliviaMy', 'Olivia Myhre', ['T-n-T family']);
 
-const emilyW = tree.addChild(christinG, 'emilyW', 'Emily W', ['T-n-T family']);
+const emilyW = tree.addChild(christinaG, 'emilyW', 'Emily W', ['T-n-T family']);
 const ceceliaL = tree.addChild(emilyW, 'ceceliaL', 'Cecelia L', ['T-n-T family']);
-const tayA = tree.addChild(tayA, 'tayA', 'Tay A', ['T-n-T family']);
+const tayA = tree.addChild(ceceliaL, 'tayA', 'Tay A', ['T-n-T family']);
 
 const juliaA = tree.addChild(emilyW, 'juliaA', 'Julia A', ['T-n-T family']);
-const mJuliaOlivia = tree.marry(juliaA, oliviaM);
+const mJuliaOlivia = tree.marry(juliaA, oliviaMy);
 const clareM = tree.addChild(mJuliaOlivia, 'clareM', 'Clare M', ['T-n-T family']);
 const alissaJ = tree.addChild(mJuliaOlivia, 'alissaJ', 'Alissa J', ['T-n-T family']);
 
@@ -467,11 +507,11 @@ const edith = tree.addChild(sofiaS, 'edith', 'Edith', ['la fam', 'cat fam', 'flu
 
 // music family
 const kendall = tree.add('kendall', 'Kendall', ['music family']);
-const lauren = tree.addChild(kendall, 'lauren', 'Laurem', ['music family']);
+const lauren = tree.addChild(kendall, 'lauren', 'Lauren', ['music family']);
 const marina = tree.addChild(lauren, 'marina', 'Marina', ['music family']);
 const talia = tree.addChild(marina, 'talia', 'Talia', ['music family']);
 const lexus = tree.addChild(kendall, 'lexus', 'Lexus', ['music family']);
-const kendallJr = tree.addChild(lexus, 'kendall', 'kendall', ['music family']);
+const kendallJr = tree.addChild(lexus, 'kendallJr', 'kendall', ['music family']);
 
 const stephanie = tree.addChild(lexus, 'stephanie', 'Stephanie', ['music family']);
 const caitlynB = tree.addChild(stephanie, 'caitlynB', 'Caitlyn B', ['music family']);
@@ -505,7 +545,7 @@ const paigeHa = tree.addChild(sophieH, 'paigeHa', 'Paige Hayward', ['music famil
 const alexS = tree.addChild(paigeHa, 'alexS', 'Alex Scoog', ['music family']);
 const dina = tree.addChild(alexS, 'dina', 'Dina Tsang', ['music family']);
 const madison = tree.addChild(dina, 'madison', 'Madison', ['music family']);
-const daniellaT = tree.addChild(sophieHa, 'daniellaT', 'Dani Tsang', ['music family']);
+const daniellaT = tree.addChild(sophieH, 'daniellaT', 'Dani Tsang', ['music family']);
 const samM = tree.addChild(daniellaT, 'samM', 'Sam M', ['music family']);
 
 // firefly fam
@@ -521,33 +561,33 @@ const jessica = tree.addChild(ann, 'jessica', 'Jessica', ['the hexes']);
 const sammy = tree.addChild(jessica, 'sammy', 'Sammy', ['the hexes']);
 const kaitlyn = tree.addChild(sammy, 'kaitlyn', 'Kaitlyn', ['the hexes']);
 
-const sarah = tree.addChild(sarah, 'sarah', 'Sarah', ['the hexes']);
-const alexisDi = tree.addChild(sarah, 'alexisDi', 'AlexisDi', ['the hexes']);
+const sarah = tree.addChild(jessica, 'sarah', 'Sarah', ['the hexes']);
+const alexisDi = tree.addChild(sarah, 'alexisDi', 'Alexis Ditoe', ['the hexes']);
 const brendaF = tree.addChild(alexisDi, 'brendaF', 'Brenda F', ['the hexes']);
 const sashaG = tree.addChild(brendaF, 'sashaG', 'Sasha G', ['the hexes']);
 const amythest = tree.addChild(sashaG, 'amythest', 'Amythest', ['the hexes']);
 
 const sashaM = tree.addChild(sashaG, 'sashaM', 'SashaM', ['the hexes']);
-const roseH = tree.addChild(sashaM, 'roseH', 'Rose H', ['the hexes']);
+const roseH = tree.addChild(sashaG, 'roseH', 'Rose H', ['the hexes']);
 
 const aditiM = tree.addChild(roseH, 'aditiM', 'Aditi M', ['the hexes']);
 const savannaR = tree.addChild(aditiM, 'savannaR', 'Savanna R', ['the hexes']);
 const vanessaP = tree.addChild(savannaR, 'vanessaP', 'Vanessa P', ['the hexes']);
-const britneyI = tree.addChild(britneyI, 'britneyI', 'Britney I', ['the hexes']);
+const britneyI = tree.addChild(vanessaP, 'britneyI', 'Britney I', ['the hexes']);
 const avaM = tree.addChild(vanessaP, 'avaM', 'Ava M', ['the hexes']);
 const makenzie = tree.addChild(britneyI, 'makenzie', 'Makenzie', ['the hexes']);
 const sarra = tree.addChild(makenzie, 'sarra', 'Sarra', ['the hexes']);
-const michelleN = tree.addChild(sarra, 'michelleN', 'Michelle N', ['the hexes']);
+const michelleN = tree.addChild(makenzie, 'michelleN', 'Michelle N', ['the hexes']);
 const kayleeH = tree.addChild(michelleN, 'kayleeH', 'Kaylee H', ['the hexes']);
-const sophieBP = tree.addChild(michelleN, 'sophieBP', 'Sophic B.P.', ['the hexes']);
+const sophieBP = tree.addChild(michelleN, 'sophieBP', 'Sophie B.P.', ['the hexes']);
 
 const mMakenzieTaylor = tree.marry(makenzie, taylorBes);
-const kieraS = tree.addChild(kieraS, 'kieraS', 'Kiera S', ['the hexes', 'aurora borealis family']);
+const kieraS = tree.addChild(mMakenzieTaylor, 'kieraS', 'Kiera S', ['the hexes', 'aurora borealis family']);
 
 const mSashaRose = tree.marry(sashaM, roseH);
 const katW = tree.addChild(mSashaRose, 'katW', 'Kat W', ['the hexes']);
 const bridgetS = tree.addChild(katW, 'bridgetS', 'BridgetS', ['the hexes']);
-const jacquiG = tree.addChild(bridgetS, 'jacquiG', 'Jacqui G', ['the hexes']);
+const jacquiG = tree.addChild(katW, 'jacquiG', 'Jacqui G', ['the hexes']);
 const katherineB = tree.addChild(jacquiG, 'katherineB', 'Katherine Bromet', ['the hexes']);
 const annaV = tree.addChild(katherineB, 'annaV', 'Anna Vannoy', ['the hexes']);
 const brittanyR = tree.addChild(annaV, 'brittanyR', 'Brittany R', ['the hexes']);
@@ -578,10 +618,7 @@ const emiliaS = tree.addChild(kaitlynC, 'emiliaS', 'Emilia S', ['boujee family']
 const mollieC = tree.addChild(emiliaS, 'mollieC', 'Mollie C', ['boujee family']);
 const ellieG = tree.addChild(mollieC, 'ellieG', 'Ellie G', ['boujee family']);
 const nailah = tree.addChild(ellieG, 'nailah', 'Nailah', ['boujee family']);
-const auri = tree.addChild(auri, 'Auri', 'Auri', ['boujee family']);
+const auri = tree.addChild(nailah, 'Auri', 'Auri', ['boujee family']);
 const deborah = tree.addChild(auri, 'deborah', 'Deborah', ['boujee family']);
 
-
-
-
-console.log(JSON.stringify([...tree.people.values()], null, 2));
+// console.log(JSON.stringify([...tree.people.values()], null, 2));
