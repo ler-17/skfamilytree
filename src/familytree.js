@@ -1,13 +1,3 @@
-//  ΣK family tree data
-//  - people form n-ary trees (person.parent / person.children)
-//  - a `marriage` is its own node: it joins two people and owns the kids
-//  - kids of a marriage are listed under the marriage AND under each partner
-
-// Family registry 
-// `id` is what person.families stores. `name` is what people see on the website 
-// (null = no official name yet, see famLabel). `blendOf` = a named fam that is 
-// really a mix of two older fams (its swatch is drawn from those colors).
-// Colors were sampled from the Fall '26 PNG
 const families = {
   famA:             { name: null,                        color: '#FFA500', root: 'morganC'   },
   famF:             { name: null,                        color: '#FFEB5B', root: 'lexiG'     },
@@ -15,7 +5,7 @@ const families = {
   famC:             { name: null,                        color: '#F48CA0', root: 'shannon'   },
   famD:             { name: null,                        color: '#DFB0F6', root: 'kelsey'    },
   famE:             { name: null,                        color: '#8CB89F', root: 'sarahC'    },
-  famG:             { name: null,                        color: '#169D53', root: 'sophieD'   }, // dark green, descends from Gauri D.'s line
+  famG:             { name: null,                        color: '#169D53', root: 'sophieD'   },
   la:               { name: 'la fam',                    color: '#C26DBC', root: 'chloeM'    },
   tequila:          { name: 'tequila family',            color: '#ADD8E6', root: 'lindsayG'  },
   dumptruckL:       { name: 'dumptruck family (left)',   color: '#81C3C9', root: 'katieK',  group: 'dumptruck' },
@@ -29,13 +19,11 @@ const families = {
   music:            { name: 'music family',              color: '#FF8882', root: 'kendall'   },
   hexes:            { name: 'the hexes',                 color: '#C74375', root: 'ann'       },
   boujee:           { name: 'boujee family',             color: '#603F8B', root: 'allysonY'  },
-  nugget:           { name: 'nugget family',             color: '#FFD51E', root: null        },
   explodingKittens: { name: 'exploding kittens family',  blendOf: ['cat', 'tnt']   },
   fluttercup:       { name: 'fluttercup fam',            blendOf: ['la', 'cat']    },
   firefly:          { name: 'firefly fam',               blendOf: ['music', 'tnt'] },
 };
 
-// Display name: official name, else "<founder>'s fam", else the id.
 function famLabel(id) {
   const f = families[id];
   if (!f) return id;
@@ -44,7 +32,6 @@ function famLabel(id) {
   return root ? `${root.name}'s fam` : id;
 }
 
-// Flat list of swatch colors for a person (expands blends, de-dupes).
 function swatchColors(p) {
   const out = [];
   const add = (id) => {
@@ -67,7 +54,6 @@ class person {
         this.marriages = [];
     }
 
-    // The one or two people above this person.
     get parents() {
         if (!this.parent) return [];
         return this.parent instanceof marriage ? this.parent.partners : [this.parent];
@@ -95,17 +81,6 @@ class marriage {
     }
 
     get label() { return this.partners.map(p => p.name).join(' ♥ '); }
-    // true if one partner is a sibling of the other (shares a parent node)
-    get isSiblingMarriage() {
-        const [a, b] = this.partners;
-        return !!a.parent && a.parent === b.parent;
-    }
-    toJSON() {
-        return {
-            partners: this.partners.map(p => p.name),
-            children: this.children.map(c => c.name),
-        };
-    }
 }
 
 const tree = {
@@ -122,7 +97,6 @@ const tree = {
         return p;
     },
 
-    // Root of a family tree (or a child of `parent` if you pass one).
     add(id, name, fams, parent = null) {
         if (parent) return this.addChild(parent, id, name, fams);
         return this._make(id, name, fams);
@@ -136,8 +110,6 @@ const tree = {
         return m;
     },
 
-    // `parent` is a person or a marriage. Kids of a marriage are listed on the
-    // marriage and on both partners.
     addChild(parent, id, name, fams) {
         if (!(parent instanceof person) && !(parent instanceof marriage))
             throw new Error(`Parent of "${id}" (${name}) is not a person or marriage: ${parent}`);
@@ -152,17 +124,14 @@ const tree = {
         return p;
     },
 
-    // Sanity checks; returns a list of problems (empty = all good).
     validate() {
         const issues = [];
         for (const p of this.people.values()) {
-            // cycle check
             const seen = new Set();
             for (let n = p.parent; n; n = n instanceof marriage ? n.partners[0].parent : n.parent) {
                 if (seen.has(n)) { issues.push(`cycle above ${p.name}`); break; }
                 seen.add(n);
             }
-            // a blended kid should carry every family its parents carry
             if (p.parent instanceof marriage) {
                 const union = new Set(p.parent.partners.flatMap(x => x.families));
                 const missing = [...union].filter(f => !p.families.includes(f));
