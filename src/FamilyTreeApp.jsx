@@ -3,6 +3,9 @@ import { tree, families, famLabel, swatchColors } from './familytree.js';
 import { computeLayout, NODE_W, NODE_H } from './treeLayout.js';
 import './FamilyTreeApp.css';
 
+import useWeather from './useWeather.js';
+
+
 const everyone = () => [...tree.people.values()];
 const searchPeople = (q) => {
   q = q.trim().toLowerCase();
@@ -268,9 +271,13 @@ function MobileView() {
 /* ───────────── shell ───────────── */
 export default function FamilyTreeApp() {
   const mobile = useMediaQuery('(max-width: 768px)');
+    const { isDay, sky } = useWeather();
   return (
-    <div className="ft-root">
-      <header><h1>Sigma Kappa Mu Family Tree</h1></header>
+    <div className="ft-root" data-time={'night'} data-sky={'clear'}>
+      <header>
+        <h1>Sigma Kappa Mu Family Tree</h1>
+        <a className="ft-credit" href="https://open-meteo.com/">Weather data by Open-Meteo.com</a>
+      </header>
       {mobile ? <MobileView /> : <FullView />}
     </div>
   );

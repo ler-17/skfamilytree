@@ -1,27 +1,27 @@
 const families = {
-  famA:             { name: null,                        color: '#FFA500', root: 'morganC'   },
-  famF:             { name: null,                        color: '#FFEB5B', root: 'lexiG'     },
-  famB:             { name: null,                        color: '#FFACEC', root: 'zhane'     },
-  famC:             { name: null,                        color: '#F48CA0', root: 'shannon'   },
-  famD:             { name: null,                        color: '#DFB0F6', root: 'kelsey'    },
-  famE:             { name: null,                        color: '#8CB89F', root: 'sarahC'    },
-  famG:             { name: null,                        color: '#169D53', root: 'sophieD'   },
-  la:               { name: 'la fam',                    color: '#C26DBC', root: 'chloeM'    },
-  tequila:          { name: 'tequila family',            color: '#ADD8E6', root: 'lindsayG'  },
-  dumptruckL:       { name: 'dumptruck family (left)',   color: '#81C3C9', root: 'katieK',  group: 'dumptruck' },
-  dumptruckR:       { name: 'dumptruck family (right)',  color: '#FFA384', root: 'ailinh',  group: 'dumptruck' },
-  pink:             { name: 'pink family',               color: '#FF66C4', root: 'fionaT'    },
-  cat:              { name: 'cat family',                color: '#D2AAF6', root: 'riesaS'    },
-  tea:              { name: 'tea family',                color: '#9BCF96', root: 'hannahT'   },
-  aurora:           { name: 'aurora borealis family',    color: '#0FBB0F', root: 'samS'      },
-  tnt:              { name: 'T-n-T family',              color: '#00C2CB', root: 'christinaG'},
-  sab:              { name: 'sab family',                color: '#BEC4ED', root: 'sheila'    },
-  music:            { name: 'music family',              color: '#FF8882', root: 'kendall'   },
-  hexes:            { name: 'the hexes',                 color: '#C74375', root: 'ann'       },
-  boujee:           { name: 'boujee family',             color: '#603F8B', root: 'allysonY'  },
-  explodingKittens: { name: 'exploding kittens family',  blendOf: ['cat', 'tnt']   },
-  fluttercup:       { name: 'fluttercup fam',            blendOf: ['la', 'cat']    },
-  firefly:          { name: 'firefly fam',               blendOf: ['music', 'tnt'] },
+famA:             { name: null,                        color: '#FFA500', root: 'morganC'   },
+famF:             { name: null,                        color: '#FFEB5B', root: 'lexiG'     },
+famB:             { name: null,                        color: '#FFACEC', root: 'zhane'     },
+famC:             { name: null,                        color: '#F48CA0', root: 'shannon'   },
+famD:             { name: null,                        color: '#DFB0F6', root: 'kelsey'    },
+famE:             { name: null,                        color: '#8CB89F', root: 'sarahC'    },
+famG:             { name: null,                        color: '#169D53', root: 'sophieD'   },
+la:               { name: 'la fam',                    color: '#C26DBC', root: 'chloeM'    },
+tequila:          { name: 'tequila family',            color: '#ADD8E6', root: 'lindsayG'  },
+dumptruckL:       { name: 'dumptruck family (left)',   color: '#81C3C9', root: 'katieK',  group: 'dumptruck' },
+dumptruckR:       { name: 'dumptruck family (right)',  color: '#FFA384', root: 'ailinh',  group: 'dumptruck' },
+pink:             { name: 'pink family',               color: '#FF66C4', root: 'fionaT'    },
+cat:              { name: 'cat family',                color: '#D2AAF6', root: 'riesaS'    },
+tea:              { name: 'tea family',                color: '#9BCF96', root: 'hannahT'   },
+aurora:           { name: 'aurora borealis family',    color: '#0FBB0F', root: 'samS'      },
+tnt:              { name: 'T-n-T family',              color: '#00C2CB', root: 'christinaG'},
+sab:              { name: 'sab family',                color: '#BEC4ED', root: 'sheila'    },
+hexes:            { name: 'the hexes',                 color: '#C74375', root: 'ann'       },
+boujee:           { name: 'boujee family',             color: '#603F8B', root: 'allysonY'  },
+explodingKittens: { name: 'exploding kittens family',  blendOf: ['cat', 'tnt']   },
+fluttercup:       { name: 'fluttercup fam',            blendOf: ['la', 'cat']    },
+firefly:          { name: 'firefly fam',               blendOf: ['music', 'tnt'] },
+music:            { name: 'music family',              color: '#FF8882', root: 'kendall'   },
 };
 
 function famLabel(id) {
@@ -574,7 +574,7 @@ const clareM = tree.addChild(mJuliaOlivia, 'clareM', 'Clare M', ['tnt']);
 const alissaJ = tree.addChild(mJuliaOlivia, 'alissaJ', 'Alissa J', ['tnt']);
 
 const sydney = tree.addChild(alissaJ, 'sydney', 'Sydney', ['tnt']);
-const maryn = tree.addChild(sydney, 'maryn', 'Maryn', ['tnt']);
+const maryn = tree.addChild(sydney, 'maryn', 'Maryn', ['tnt', 'firefly']);
 
 // exploding kittens fam
 const mLilyClare = tree.marry(lilyM, clareM);
@@ -616,7 +616,7 @@ const camV = tree.addChild(emmaT, 'camV', 'Cam V', ['music']);
 const katieA = tree.addChild(camV, 'katieA', 'Katie A', ['music']);
 const sophieF = tree.addChild(katieA, 'sophieF', 'Sophie F', ['music']);
 const sophieHa = tree.addChild(katieA, 'sophieHa', 'Sophie Halgren', ['music']);
-const maddyW = tree.addChild(sophieHa, 'maddyW', 'Maddy W', ['music']);
+const maddyW = tree.addChild(sophieHa, 'maddyW', 'Maddy W', ['music', 'firefly']);
 const syN = tree.addChild(sophieHa, 'syN', 'Sy N', ['music']);
 const zoey = tree.addChild(syN, 'zoey', 'Zoey', ['music']);
 
@@ -669,7 +669,7 @@ const kayleeH = tree.addChild(michelleN, 'kayleeH', 'Kaylee H', ['hexes']);
 const sophieBP = tree.addChild(michelleN, 'sophieBP', 'Sophie B.P.', ['hexes']);
 
 const mMakenzieTaylor = tree.marry(makenzie, taylorBes);
-const kieraS = tree.addChild(mMakenzieTaylor, 'kieraS', 'Kiera S', ['hexes', 'aurora']);
+const keiraS = tree.addChild(mMakenzieTaylor, 'keiraS', 'Keira S', ['hexes', 'aurora']);
 
 const mSashaRose = tree.marry(sashaM, roseH); 
 const katW = tree.addChild(mSashaRose, 'katW', 'Kat W', ['hexes']);
