@@ -1,8 +1,6 @@
 import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
 import './App.css'
+import FamilyTreeApp from './FamilyTreeApp.jsx'
 import { useEffect } from 'react';
 import { tree } from './familytree.js';
 
@@ -12,5 +10,5 @@ export default function App() {
     console.log(JSON.stringify([...tree.people.values()], null, 2));
   }, []);
 
-  return <p>{tree.people.size} people, {tree.marriageList.length} marriages</p>;
+  return <FamilyTreeApp />;
 }
