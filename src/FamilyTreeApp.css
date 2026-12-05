@@ -118,8 +118,9 @@
   background:var(--card);
   border:1px solid var(--bd);
   border-radius:8px;
-  overflow:hidden
+  overflow:hidden;
 }
+
 .ft-search li button{
   width:100%;
   text-align:left;
@@ -190,34 +191,43 @@
   display:flex;
   flex-direction:column
 }
-.ft-fams{
-  display:flex;
-  gap:6px;
-  overflow-x:auto;
+.ft-famrow{
+  position:relative;
+  z-index:3;
   padding:0 8px 8px;
   flex:none
 }
-.ft-fams button{
-  flex:none;
-  display:flex;
-  align-items:center;
-  gap:6px;padding:6px 12px;
-  border:1px solid var(--bd);
-  border-radius:99px;
-  background:var(--card);
-  white-space:nowrap
+.ft-famrow .ft-search{
+  width:60%
 }
-.ft-fams button.on{
-  outline:2px solid var(--fg)
+.ft-famrow .ft-search input{
+  width:60%;
+  max-width:none;
+  box-sizing:border-box;
+  padding-left:34px
 }
-.ft-fams i,.ft-dots i{
-  display:inline-block;
+.ft-famdot{
   width:12px;
   height:12px;
-  border-radius:3px
+  border-radius:3px;
+  flex:none
 }
-.ft-fams small{
-  color:var(--mut)
+.ft-famrow .ft-search>.ft-famdot{
+  position:absolute;
+  left:12px;
+  top:50%;
+  transform:translateY(-50%);
+  pointer-events:none
+}
+.ft-search li .ft-famdot{
+  display:inline-block;
+  margin-right:8px;
+  vertical-align:-1px
+}
+.ft-search ul{
+  max-height:50vh;
+  overflow-y:auto;
+  z-index:5
 }
 .ft-tree,.ft-tree ul{
   list-style:none;

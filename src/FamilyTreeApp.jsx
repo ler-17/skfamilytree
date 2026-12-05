@@ -2,9 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { tree, families, famLabel, swatchColors } from './familytree.js';
 import { computeLayout, NODE_W, NODE_H } from './treeLayout.js';
 import './FamilyTreeApp.css';
-
 import useWeather from './useWeather.js';
-
 
 const everyone = () => [...tree.people.values()];
 const searchPeople = (q) => {
@@ -52,7 +50,41 @@ function SearchBox({ onPick }) {
   );
 }
 
+const famColor = (f) => families[f].color || families[families[f].blendOf?.[0]]?.color;
+
+// search box for fams: shows every fam when tapped, narrows as you type
+function FamPicker({ ids, counts, fam, onPick }) {
+  const [q, setQ] = useState('');
+  const [open, setOpen] = useState(false);
+  const needle = q.trim().toLowerCase();
+  const res = ids.filter(f => !needle || famLabel(f).toLowerCase().includes(needle) || f.toLowerCase().includes(needle));
+  return (
+    <div className="ft-famrow">
+      <div className="ft-search">
+        <i className="ft-famdot" style={{ background: famColor(fam) }} />
+        <input value={q} aria-label="Search fams" placeholder={`Fam: ${famLabel(fam)}`}
+          onChange={e => { setQ(e.target.value); setOpen(true); }}
+          onFocus={() => setOpen(true)}
+          onBlur={() => setTimeout(() => setOpen(false), 200)} />
+        {open && res.length > 0 && (
+          <ul>
+            {res.map(f => (
+              <li key={f}>
+                <button onClick={() => { onPick(f); setQ(''); setOpen(false); }}>
+                  <i className="ft-famdot" style={{ background: famColor(f) }} />
+                  {famLabel(f)} <small>{counts[f]}</small>
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </div>
+  );
+}
+
 /* ───────────── full-screen pan/zoom view ───────────── */
+const TOOLBAR_H = 64;   // room for the floating search bar
 function FullView() {
   const L = useMemo(() => computeLayout(window.innerWidth / Math.max(1, window.innerHeight - 60)), []);
   const box = useRef(null);
@@ -60,19 +92,43 @@ function FullView() {
   const drag = useRef({ moved: 0, target: null, pinch: 0 });
   const [v, setV] = useState({ x: 0, y: 0, k: 0.1 });
   const [sel, setSel] = useState(null);
+  const fitted = useRef(true);      // true until the person pans, zooms or jumps somewhere
+  const lastSize = useRef(null);
 
   const fit = useCallback(() => {
+    fitted.current = true;
     const r = box.current.getBoundingClientRect();
-    const k = Math.min(r.width / (L.width + 80), r.height / (L.height + 80));
-    setV({ k, x: (r.width - L.width * k) / 2, y: (r.height - L.height * k) / 2 });
+    const k = Math.min(r.width / (L.width + 80), (r.height - TOOLBAR_H) / (L.height + 80));
+    setV({
+      k,
+      x: (r.width - L.width * k) / 2,
+      y: TOOLBAR_H + (r.height - TOOLBAR_H - L.height * k) / 2,
+    });
   }, [L]);
   useEffect(() => { fit(); }, [fit]);
 
-  const zoomAt = useCallback((cx, cy, f) => setV(o => {
-    const k = Math.min(3, Math.max(0.03, o.k * f));
-    const s = k / o.k;
-    return { k, x: cx - (cx - o.x) * s, y: cy - (cy - o.y) * s };
-  }), []);
+  // keep the tree centered when the window is resized
+  useEffect(() => {
+    const ro = new ResizeObserver(([entry]) => {
+      const { width, height } = entry.contentRect;
+      const last = lastSize.current;
+      lastSize.current = { width, height };
+      if (!last) return;                       // first call just records the starting size
+      if (fitted.current) fit();
+      else setV(o => ({ ...o, x: o.x + (width - last.width) / 2, y: o.y + (height - last.height) / 2 }));
+    });
+    ro.observe(box.current);
+    return () => ro.disconnect();
+  }, [fit]);
+
+  const zoomAt = useCallback((cx, cy, f) => {
+    fitted.current = false;
+    setV(o => {
+      const k = Math.min(3, Math.max(0.03, o.k * f));
+      const s = k / o.k;
+      return { k, x: cx - (cx - o.x) * s, y: cy - (cy - o.y) * s };
+    });
+  }, []);
   const zoomCenter = (f) => { const r = box.current.getBoundingClientRect(); zoomAt(r.width / 2, r.height / 2, f); };
 
   useEffect(() => {          // wheel needs a non-passive listener
@@ -98,6 +154,7 @@ function FullView() {
     m.set(e.pointerId, cur);
     if (m.size === 1) {
       drag.current.moved += Math.abs(cur.x - prev.x) + Math.abs(cur.y - prev.y);
+      if (drag.current.moved >= 6) fitted.current = false;
       setV(o => ({ ...o, x: o.x + cur.x - prev.x, y: o.y + cur.y - prev.y }));
     } else if (m.size === 2) {   // pinch
       const [a, b] = [...m.values()];
@@ -119,6 +176,7 @@ function FullView() {
   };
 
   const focus = (p) => {
+    fitted.current = false;
     const c = L.pos.get(p), r = box.current.getBoundingClientRect();
     setSel(p);
     setV(o => {
@@ -168,7 +226,7 @@ function FullView() {
                 <g key={p.id} data-id={p.id} transform={`translate(${x - NODE_W / 2},${y})`}
                   opacity={hi && !hi.has(p) ? 0.15 : 1} style={{ cursor: 'pointer' }}>
                   {cs.map((c, i) => <rect key={c} x={i * w} width={w + 0.5} height={NODE_H} fill={c} />)}
-                  {p === sel && <rect width={NODE_W} height={NODE_H} fill="none" stroke="#000" strokeWidth="3" />}
+                  {p === sel && <rect width={NODE_W} height={NODE_H} fill="none" style={{ stroke: 'var(--fg)' }} strokeWidth="3" />}
                   {showText && (
                     <text x={NODE_W / 2} y={NODE_H / 2 + 4} textAnchor="middle" fill={textColor(p)}
                       fontSize={p.name.length > 15 ? 9.5 : 11.5} fontWeight="600">{p.name}</text>
@@ -204,6 +262,7 @@ function MobileView() {
   const [fam, setFam] = useState('la');
   const [over, setOver] = useState({});      // person id -> forced open/closed
   const [focus, setFocus] = useState(null);
+  const treeRef = useRef(null);
 
   // outline = members of this fam, each hung under one member parent
   const outline = useMemo(() => {
@@ -230,6 +289,10 @@ function MobileView() {
     return () => clearTimeout(t);
   }, [fam, focus, outline]);
 
+  useEffect(() => {          // picking a fam starts the list back at the top
+    if (!focus && treeRef.current) treeRef.current.scrollTop = 0;
+  }, [fam, focus]);
+
   const renderRow = (p, depth) => {
     const ks = outline.kids.get(p) || [];
     const open = over[p.id] ?? depth < 2;
@@ -255,15 +318,8 @@ function MobileView() {
   return (
     <div className="ft-mobile">
       <div className="ft-bar"><SearchBox onPick={goTo} /></div>
-      <div className="ft-fams">
-        {ids.map(f => (
-          <button key={f} className={f === fam ? 'on' : ''} onClick={() => { setFam(f); setFocus(null); }}>
-            <i style={{ background: families[f].color || families[families[f].blendOf?.[0]]?.color }} />
-            {famLabel(f)} <small>{counts[f]}</small>
-          </button>
-        ))}
-      </div>
-      <ul className="ft-tree">{outline.roots.map(r => renderRow(r, 0))}</ul>
+      <FamPicker ids={ids} counts={counts} fam={fam} onPick={(f) => { setFam(f); setFocus(null); }} />
+      <ul className="ft-tree" ref={treeRef}>{outline.roots.map(r => renderRow(r, 0))}</ul>
     </div>
   );
 }
@@ -271,9 +327,9 @@ function MobileView() {
 /* ───────────── shell ───────────── */
 export default function FamilyTreeApp() {
   const mobile = useMediaQuery('(max-width: 768px)');
-    const { isDay, sky } = useWeather();
+  const { isDay, sky } = useWeather();
   return (
-    <div className="ft-root" data-time={'night'} data-sky={'clear'}>
+    <div className="ft-root" data-time={isDay ? 'day' : 'night'} data-sky={sky}>
       <header>
         <h1>Sigma Kappa Mu Family Tree</h1>
         <a className="ft-credit" href="https://open-meteo.com/">Weather data by Open-Meteo.com</a>
