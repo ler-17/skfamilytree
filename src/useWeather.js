@@ -27,7 +27,7 @@ export default function useWeather() {
       } catch { }
     };
     load();
-    const t = setInterval(load, 15 * 60 * 1000);   // refresh every 15 min
+    const t = setInterval(load, 15 * 60 * 1000);
     return () => { off = true; clearInterval(t); };
   }, []);
 

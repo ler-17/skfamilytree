@@ -3,6 +3,8 @@ import { tree, families, famLabel, swatchColors } from './familytree.js';
 import { computeLayout, NODE_W, NODE_H } from './treeLayout.js';
 import './FamilyTreeApp.css';
 import useWeather from './useWeather.js';
+import useTreeData from './useTreeData.js';
+import AdminPage from './AdminPage.jsx';
 
 const everyone = () => [...tree.people.values()];
 const searchPeople = (q) => {
@@ -325,16 +327,42 @@ function MobileView() {
 }
 
 /* ───────────── shell ───────────── */
+// tiny hash router: "#/admin" is the sign-in page, anything else is the tree
+function useRoute() {
+  const get = () => window.location.hash.replace(/^#/, '') || '/';
+  const [route, setRoute] = useState(get);
+  useEffect(() => {
+    const f = () => setRoute(get());
+    window.addEventListener('hashchange', f);
+    return () => window.removeEventListener('hashchange', f);
+  }, []);
+  return route;
+}
+
 export default function FamilyTreeApp() {
   const mobile = useMediaQuery('(max-width: 768px)');
   const { isDay, sky } = useWeather();
+  const route = useRoute();
+  const { ready, error, version } = useTreeData();
+  const onAdmin = route === '/admin';
+
+  let body;
+  if (onAdmin) body = <AdminPage />;
+  else if (error) body = <p className="ft-status">Couldn’t load the tree: {error}</p>;
+  else if (!ready) body = <p className="ft-status">Loading the tree…</p>;
+  else if (tree.people.size === 0) body = <p className="ft-status">The tree is empty. Run the seed script to upload it.</p>;
+  else body = mobile ? <MobileView key={version} /> : <FullView key={version} />;   // key = remount when data changes
+
   return (
     <div className="ft-root" data-time={isDay ? 'day' : 'night'} data-sky={sky}>
       <header>
         <h1>Sigma Kappa Mu Family Tree</h1>
-        <a className="ft-credit" href="https://open-meteo.com/">Weather data by Open-Meteo.com</a>
+        <nav className="ft-nav">
+          <a className="ft-credit" href="https://open-meteo.com/">Weather data by Open-Meteo.com</a>
+          {onAdmin ? <a href="#/">← Back to the tree</a> : <a href="#/admin">Admin</a>}
+        </nav>
       </header>
-      {mobile ? <MobileView /> : <FullView />}
+      {body}
     </div>
   );
 }
