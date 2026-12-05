@@ -10,6 +10,15 @@
   font-family:system-ui,sans-serif;
   text-align:left
 }
+  
+.ft-root[data-time="night"]{
+  --bg:#1e2431;
+  --fg:#eee;
+  --mut:#bebdbd;
+  --line:#b39a78;
+  --card:#4B6395;
+  --bd:#4a3a28;
+}
 
 .ft-root[data-time="day"][data-sky="clear"]{
   --bg:#f8ead3;
@@ -28,13 +37,6 @@
   --line:#000000;
   --fg:#000000;
   --mut:#252525;
-}
-.ft-root[data-time="night"]{
-  --bg:#1e222b;
-  --card:#4B6395;
-  --bd:#7A92C8;
-  --line:#E1E6F5;
-  --mut:#ffffff;
 }
 
 .ft-root,.ft-card,.ft-chip,.ft-bar>button,.ft-search input{
@@ -74,7 +76,7 @@
   align-items:flex-start;
   padding:8px;
   position:relative;
-  z-index:2
+  z-index:2;
 }
 .ft-full .ft-bar{
   position:absolute;
