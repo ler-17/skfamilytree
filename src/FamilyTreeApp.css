@@ -344,3 +344,17 @@
   color:#d33;
   font-size:14px
 }
+
+.ft-alt{
+  margin:14px 0 0;
+  font-size:14px;
+  color:var(--mut)
+}
+
+.ft-alt a{
+  color:var(--fg)
+}
+
+.ft-admin button+button{
+  margin-left:8px
+}

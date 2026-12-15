@@ -344,10 +344,10 @@ export default function FamilyTreeApp() {
   const { isDay, sky } = useWeather();
   const route = useRoute();
   const { ready, error, version } = useTreeData();
-  const onAdmin = route === '/admin';
+  const onAdmin = route.startsWith('/admin');
 
   let body;
-  if (onAdmin) body = <AdminPage />;
+  if (onAdmin) body = <AdminPage mode={route === '/admin/signup' ? 'signup' : 'signin'} />;
   else if (error) body = <p className="ft-status">Couldn’t load the tree: {error}</p>;
   else if (!ready) body = <p className="ft-status">Loading the tree…</p>;
   else if (tree.people.size === 0) body = <p className="ft-status">The tree is empty. Run the seed script to upload it.</p>;
