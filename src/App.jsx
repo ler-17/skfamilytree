@@ -1,5 +1,6 @@
 import FamilyTreeApp from './FamilyTreeApp.jsx';
+import { ErrorBoundary } from './ErrorPage.jsx';
 
 export default function App() {
-  return <FamilyTreeApp />;
+  return <ErrorBoundary><FamilyTreeApp /></ErrorBoundary>;
 }

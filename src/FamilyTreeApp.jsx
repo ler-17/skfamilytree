@@ -5,6 +5,11 @@ import './FamilyTreeApp.css';
 import useWeather from './useWeather.js';
 import useTreeData from './useTreeData.js';
 import AdminPage from './AdminPage.jsx';
+import useAdmin from './useAdmin.js';
+import ErrorPage from './ErrorPage.jsx';
+import { EditorProvider } from './EditorProvider.jsx';
+import { useEditor } from './editorContext.js';
+import { PersonActions, MarriageActions, FamActions } from './EditActions.jsx';
 
 const everyone = () => [...tree.people.values()];
 const searchPeople = (q) => {
@@ -54,7 +59,6 @@ function SearchBox({ onPick }) {
 
 const famColor = (f) => families[f].color || families[families[f].blendOf?.[0]]?.color;
 
-// search box for fams: shows every fam when tapped, narrows as you type
 function FamPicker({ ids, counts, fam, onPick }) {
   const [q, setQ] = useState('');
   const [open, setOpen] = useState(false);
@@ -74,7 +78,7 @@ function FamPicker({ ids, counts, fam, onPick }) {
               <li key={f}>
                 <button onClick={() => { onPick(f); setQ(''); setOpen(false); }}>
                   <i className="ft-famdot" style={{ background: famColor(f) }} />
-                  {famLabel(f)} <small>{counts[f]}</small>
+                  {famLabel(f)} <small>{counts[f] || 0}</small>
                 </button>
               </li>
             ))}
@@ -85,16 +89,21 @@ function FamPicker({ ids, counts, fam, onPick }) {
   );
 }
 
-/* ───────────── full-screen pan/zoom view ───────────── */
-const TOOLBAR_H = 64;   // room for the floating search bar
-function FullView() {
-  const L = useMemo(() => computeLayout(window.innerWidth / Math.max(1, window.innerHeight - 60)), []);
+const TOOLBAR_H = 64;  
+function FullView({ version }) {
+  const ed = useEditor();
+  const editing = ed.editing;
+  const L = useMemo(() => computeLayout(window.innerWidth / Math.max(1, window.innerHeight - 60)), [version]);
   const box = useRef(null);
   const pts = useRef(new Map());
   const drag = useRef({ moved: 0, target: null, pinch: 0 });
   const [v, setV] = useState({ x: 0, y: 0, k: 0.1 });
-  const [sel, setSel] = useState(null);
-  const fitted = useRef(true);      // true until the person pans, zooms or jumps somewhere
+  const [selId, setSelId] = useState(null);        
+  const [selM, setSelM] = useState(null);
+  const sel = (selId && tree.people.get(selId)) || null;
+  const selMarriage = (selM && tree.marriageList.find(m => m.id === selM)) || null;
+  const didFit = useRef(false);
+  const fitted = useRef(true);     
   const lastSize = useRef(null);
 
   const fit = useCallback(() => {
@@ -107,15 +116,14 @@ function FullView() {
       y: TOOLBAR_H + (r.height - TOOLBAR_H - L.height * k) / 2,
     });
   }, [L]);
-  useEffect(() => { fit(); }, [fit]);
+  useEffect(() => { if (!didFit.current) { didFit.current = true; fit(); } }, [fit]); 
 
-  // keep the tree centered when the window is resized
   useEffect(() => {
     const ro = new ResizeObserver(([entry]) => {
       const { width, height } = entry.contentRect;
       const last = lastSize.current;
       lastSize.current = { width, height };
-      if (!last) return;                       // first call just records the starting size
+      if (!last) return;                   
       if (fitted.current) fit();
       else setV(o => ({ ...o, x: o.x + (width - last.width) / 2, y: o.y + (height - last.height) / 2 }));
     });
@@ -133,7 +141,7 @@ function FullView() {
   }, []);
   const zoomCenter = (f) => { const r = box.current.getBoundingClientRect(); zoomAt(r.width / 2, r.height / 2, f); };
 
-  useEffect(() => {          // wheel needs a non-passive listener
+  useEffect(() => {   
     const el = box.current;
     const onWheel = (e) => {
       e.preventDefault();
@@ -158,7 +166,7 @@ function FullView() {
       drag.current.moved += Math.abs(cur.x - prev.x) + Math.abs(cur.y - prev.y);
       if (drag.current.moved >= 6) fitted.current = false;
       setV(o => ({ ...o, x: o.x + cur.x - prev.x, y: o.y + cur.y - prev.y }));
-    } else if (m.size === 2) {   // pinch
+    } else if (m.size === 2) {  
       const [a, b] = [...m.values()];
       const d = Math.hypot(a.x - b.x, a.y - b.y);
       const r = box.current.getBoundingClientRect();
@@ -172,22 +180,24 @@ function FullView() {
     pts.current.delete(e.pointerId);
     drag.current.pinch = 0;
     if (tap) {
-      const el = drag.current.target && drag.current.target.closest && drag.current.target.closest('[data-id]');
-      setSel(el ? tree.people.get(el.dataset.id) : null);
+      const t = drag.current.target;
+      const el = t && t.closest && t.closest('[data-id],[data-mid]');
+      setSelId(el && el.dataset.id ? el.dataset.id : null);
+      setSelM(editing && el && el.dataset.mid ? el.dataset.mid : null);
     }
   };
 
   const focus = (p) => {
     fitted.current = false;
     const c = L.pos.get(p), r = box.current.getBoundingClientRect();
-    setSel(p);
+    setSelId(p.id);
+    setSelM(null);
     setV(o => {
       const k = Math.max(o.k, 0.9);
       return { k, x: r.width / 2 - c.x * k, y: r.height / 2 - (c.y + NODE_H / 2) * k };
     });
   };
 
-  // highlight: ancestors, descendants, and spouses of the selected person
   const hi = useMemo(() => {
     if (!sel) return null;
     const s = new Set([sel]);
@@ -207,7 +217,15 @@ function FullView() {
         <SearchBox onPick={focus} />
         <button onClick={() => zoomCenter(1.4)} aria-label="Zoom in">＋</button>
         <button onClick={() => zoomCenter(1 / 1.4)} aria-label="Zoom out">－</button>
-        <button onClick={() => { setSel(null); fit(); }}>Fit all</button>
+        <button onClick={() => { setSelId(null); setSelM(null); fit(); }}>Fit all</button>
+        {editing && (
+          <>
+            <button onClick={() => ed.open('little')}>Add Little</button>
+            <button onClick={() => ed.open('person')}>Add Person</button>
+            <button onClick={() => ed.open('fam')}>Add Fam</button>
+            <button onClick={() => ed.open('editFam')}>Edit Fam</button>
+          </>
+        )}
       </div>
       <div ref={box} className="ft-canvas" onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}>
         <svg width="100%" height="100%">
@@ -217,9 +235,12 @@ function FullView() {
                 opacity={hi && !(hi.has(e.p) && e.p.parents.some(x => hi.has(x))) ? 0.1 : 1} />
             ))}
             {L.hearts.map((h, i) => (
-              <g key={i} opacity={hi && !h.m.partners.every(x => hi.has(x)) ? 0.15 : 1}>
+              <g key={i} data-mid={h.m.id} opacity={hi && !h.m.partners.every(x => hi.has(x)) ? 0.15 : 1}
+                style={editing ? { cursor: 'pointer' } : undefined}>
                 <path d={h.d} className="ft-marry" vectorEffect="non-scaling-stroke" />
-                <text x={h.x} y={h.y + 6} textAnchor="middle" className="ft-heart">♥</text>
+                {editing && <circle cx={h.x} cy={h.y} r="16" fill="transparent" />}
+                <text x={h.x} y={h.y + 6} textAnchor="middle" className="ft-heart"
+                  style={selM === h.m.id ? { fontSize: 28 } : undefined}>♥</text>
               </g>
             ))}
             {L.nodes.map(({ p, x, y }) => {
@@ -241,32 +262,44 @@ function FullView() {
       </div>
       {sel && (
         <div className="ft-card">
-          <button className="ft-x" onClick={() => setSel(null)} aria-label="Close">×</button>
+          <button className="ft-x" onClick={() => setSelId(null)} aria-label="Close">×</button>
           <b>{sel.name}</b>
-          <div>{sel.families.map(famLabel).join(' · ')}</div>
+          <div>{sel.families.map(f => (editing
+            ? <button key={f} className="ft-chip" onClick={() => ed.open('editFam', { famId: f })}>{famLabel(f)} ✎</button>
+            : <span key={f}>{famLabel(f)} · </span>))}</div>
           {sel.parents.length > 0 && <div>Parents: {sel.parents.map(chip)}</div>}
           {sel.marriages.length > 0 && <div>♥ {sel.marriages.map(m => chip(m.partners.find(x => x !== sel)))}</div>}
           <div>{sel.children.length} {sel.children.length === 1 ? 'child' : 'children'}</div>
+          {editing && <PersonActions person={sel} />}
+        </div>
+      )}
+      {!sel && selMarriage && (
+        <div className="ft-card">
+          <button className="ft-x" onClick={() => setSelM(null)} aria-label="Close">×</button>
+          <b>♥ {selMarriage.label}</b>
+          <div>{selMarriage.children.length} {selMarriage.children.length === 1 ? 'child' : 'children'}</div>
+          <MarriageActions marriage={selMarriage} />
         </div>
       )}
     </div>
   );
 }
 
-/* ───────────── mobile: one fam at a time ───────────── */
-function MobileView() {
+function MobileView({ version }) {
+  const ed = useEditor();
+  const editing = ed.editing;
   const counts = useMemo(() => {
     const c = {};
     everyone().forEach(p => p.families.forEach(f => { c[f] = (c[f] || 0) + 1; }));
     return c;
-  }, []);
-  const ids = Object.keys(families).filter(f => counts[f]);
-  const [fam, setFam] = useState('la');
-  const [over, setOver] = useState({});      // person id -> forced open/closed
+  }, [version]);
+  const ids = Object.keys(families).filter(f => editing || counts[f]);
+  const [famState, setFam] = useState('la');
+  const fam = ids.includes(famState) ? famState : ids[0]; 
+  const [over, setOver] = useState({});     
   const [focus, setFocus] = useState(null);
   const treeRef = useRef(null);
 
-  // outline = members of this fam, each hung under one member parent
   const outline = useMemo(() => {
     const mem = everyone().filter(p => p.families.includes(fam));
     const set = new Set(mem);
@@ -275,7 +308,7 @@ function MobileView() {
     const roots = [];
     mem.forEach(p => { const h = host(p); if (h) kids.get(h).push(p); else roots.push(p); });
     return { set, kids, roots, host };
-  }, [fam]);
+  }, [fam, version]);
 
   const goTo = (p) => { setFam(p.families.includes(fam) ? fam : p.families[0]); setFocus(p.id); };
 
@@ -291,14 +324,13 @@ function MobileView() {
     return () => clearTimeout(t);
   }, [fam, focus, outline]);
 
-  useEffect(() => {          // picking a fam starts the list back at the top
+  useEffect(() => {         
     if (!focus && treeRef.current) treeRef.current.scrollTop = 0;
   }, [fam, focus]);
 
   const renderRow = (p, depth) => {
     const ks = outline.kids.get(p) || [];
     const open = over[p.id] ?? depth < 2;
-    const spouses = p.marriages.map(m => m.partners.find(x => x !== p));
     const others = p.children.filter(c => !outline.set.has(c) || outline.host(c) !== p);
     return (
       <li key={p.id}>
@@ -308,9 +340,18 @@ function MobileView() {
           <span className="ft-dots">{swatchColors(p).map(c => <i key={c} style={{ background: c }} />)}</span>
           <span className="ft-name">{p.name}{ks.length > 0 && !open && <small> ({ks.length})</small>}</span>
           <span className="ft-chips">
-            {spouses.map(s => <button key={'s' + s.id} className="ft-chip" onClick={() => goTo(s)}>♥ {s.name}</button>)}
+            {p.marriages.map(m => {
+              const s = m.partners.find(x => x !== p);
+              return (
+                <span key={'s' + m.id}>
+                  <button className="ft-chip" onClick={() => goTo(s)}>♥ {s.name}</button>
+                  {editing && <button className="ft-chip" aria-label="Edit marriage" onClick={() => ed.open('editMarriage', { marriageId: m.id })}>✎</button>}
+                </span>
+              );
+            })}
             {others.map(c => <button key={'c' + c.id} className="ft-chip alt" onClick={() => goTo(c)}>↳ {c.name}</button>)}
           </span>
+          {editing && <PersonActions person={p} />}
         </div>
         {open && ks.length > 0 && <ul>{ks.map(k => renderRow(k, depth + 1))}</ul>}
       </li>
@@ -319,15 +360,17 @@ function MobileView() {
 
   return (
     <div className="ft-mobile">
-      <div className="ft-bar"><SearchBox onPick={goTo} /></div>
+      <div className="ft-bar">
+        <SearchBox onPick={goTo} />
+        {editing && <button onClick={() => ed.open('little')}>＋ Add</button>}
+      </div>
       <FamPicker ids={ids} counts={counts} fam={fam} onPick={(f) => { setFam(f); setFocus(null); }} />
+      {editing && <FamActions famId={fam} />}
       <ul className="ft-tree" ref={treeRef}>{outline.roots.map(r => renderRow(r, 0))}</ul>
     </div>
   );
 }
 
-/* ───────────── shell ───────────── */
-// tiny hash router: "#/admin" is the sign-in page, anything else is the tree
 function useRoute() {
   const get = () => window.location.hash.replace(/^#/, '') || '/';
   const [route, setRoute] = useState(get);
@@ -339,30 +382,46 @@ function useRoute() {
   return route;
 }
 
+function EditToggle() {
+  const { canEdit, editing, setEditing } = useEditor();
+  if (!canEdit) return null;
+  return (
+    <label className="ft-toggle">
+      <input type="checkbox" checked={editing} onChange={e => setEditing(e.target.checked)} /> Edit mode
+    </label>
+  );
+}
+
 export default function FamilyTreeApp() {
   const mobile = useMediaQuery('(max-width: 768px)');
   const { isDay, sky } = useWeather();
   const route = useRoute();
-  const { ready, error, version } = useTreeData();
+  const { ready, error, errorCode, version } = useTreeData();
+  const { isAdmin } = useAdmin();
   const onAdmin = route.startsWith('/admin');
+  const known = route === '/' || route === '/admin' || route === '/admin/signup';
 
   let body;
-  if (onAdmin) body = <AdminPage mode={route === '/admin/signup' ? 'signup' : 'signin'} />;
-  else if (error) body = <p className="ft-status">Couldn’t load the tree: {error}</p>;
+  if (!known) body = <ErrorPage code={404} />;
+  else if (onAdmin) body = <AdminPage mode={route === '/admin/signup' ? 'signup' : 'signin'} />;
+  else if (error) body = <ErrorPage code={errorCode || 'load-failed'} title="Couldn’t load the tree" message={error} />;
   else if (!ready) body = <p className="ft-status">Loading the tree…</p>;
   else if (tree.people.size === 0) body = <p className="ft-status">The tree is empty. Run the seed script to upload it.</p>;
-  else body = mobile ? <MobileView key={version} /> : <FullView key={version} />;   // key = remount when data changes
+  else body = mobile ? <MobileView version={version} /> : <FullView version={version} />;
 
   return (
     <div className="ft-root" data-time={isDay ? 'day' : 'night'} data-sky={sky}>
-      <header>
-        <h1>Sigma Kappa Mu Family Tree</h1>
-        <nav className="ft-nav">
-          <a className="ft-credit" href="https://open-meteo.com/">Weather data by Open-Meteo.com</a>
-          {onAdmin ? <a href="#/">← Back to the tree</a> : <a href="#/admin">Admin</a>}
-        </nav>
-      </header>
-      {body}
+      <EditorProvider isAdmin={isAdmin}>
+        <header>
+          <h1>Sigma Kappa Mu Family Tree</h1>
+          <nav className="ft-nav">
+            <a className="ft-credit" href="https://open-meteo.com/">Weather data by Open-Meteo.com</a>
+            {!onAdmin && known && <EditToggle />}
+            {onAdmin ? <a href="#/">← Back to the tree</a> : <a href="#/admin">Admin</a>}
+          </nav>
+        </header>
+        {body}
+      </EditorProvider>
     </div>
   );
 }

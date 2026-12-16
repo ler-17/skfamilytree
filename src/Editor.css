@@ -1,0 +1,267 @@
+.ft-toggle{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    font-size:13px;
+    cursor:pointer;
+    color:var(--fg)
+}
+
+.ft-actions{
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+    width:100%;
+    padding:2px 0 2px 36px;
+    box-sizing:border-box
+}
+
+.ft-card .ft-actions{
+    padding-left:0;
+    margin-top:6px
+}
+
+.ft-actions button,.ft-formactions button,.ft-tabs button,.ft-confirm button{
+    padding:6px 12px;
+    border:1px solid var(--bd);
+    border-radius:8px;
+    background:var(--card);
+    font-size:14px
+}
+
+.ft-actions .danger,.ft-formactions .danger,.ft-confirm .danger{
+    color:#d33;
+    border-color:#d33
+}
+
+.ft-bar{
+    flex-wrap:wrap
+}
+
+.ft-overlay{
+    position:fixed;
+    inset:0;
+    z-index:20;
+    background:rgba(0,0,0,.45);
+    display:flex;
+    align-items:center;
+    justify-content:center
+}
+
+.ft-sheet{
+    width:min(460px,92vw);
+    max-height:86vh;
+    overflow-y:auto;
+    box-sizing:border-box;
+    padding:16px;
+    background:var(--bg);
+    color:var(--fg);
+    border:1px solid var(--bd);
+    border-radius:14px
+}
+
+@media (max-width:768px){
+  .ft-overlay{
+    align-items:flex-end
+}
+
+  .ft-sheet{
+    width:100%;
+    max-height:88vh;
+    border-radius:16px 16px 0 0;
+    padding-bottom:28px
+}
+}
+
+.ft-sheet-head{
+    display:flex;
+    align-items:center;
+    justify-content:space-between
+}
+
+.ft-sheet-head h2{
+    margin:0;
+    font-size:18px
+}
+
+.ft-sheet .ft-x{
+    position:static;
+    border:0;
+    background:none;
+    font-size:24px;
+    color:var(--fg)
+}
+
+.ft-tabs{
+    display:flex;
+    gap:6px;
+    flex-wrap:wrap;
+    margin:10px 0
+}
+
+.ft-tabs button.on{
+    outline:2px solid var(--fg)
+}
+
+.ft-sheet form,.ft-sheet>div:last-child{
+    display:grid;
+    gap:12px;
+    margin-top:10px
+}
+
+.ft-field{
+    display:grid;
+    gap:4px;
+    font-size:14px
+}
+
+.ft-field>span{
+    color:var(--mut)
+}
+
+.ft-field input,.ft-field select{
+    padding:9px 10px;
+    border:1px solid var(--bd);
+    border-radius:8px;
+    background:var(--card);
+    color:var(--fg);
+    font-size:16px;
+    box-sizing:border-box;
+    max-width:100%
+}
+
+.ft-field input[type=color]{
+    height:40px;
+    padding:2px;
+    width:80px
+}
+
+.ft-field .ft-search input{
+    width:100%
+}
+
+.ft-picked{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    padding:8px 10px;
+    border:1px solid var(--bd);
+    border-radius:8px;
+    background:var(--card)
+}
+
+.ft-picked button{
+    margin-left:auto;
+    border:0;
+    background:none;
+    font-size:18px;
+    color:var(--fg)
+}
+
+.ft-famchips{
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px
+}
+
+.ft-famchips .ft-chip{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    padding:4px 10px;
+    margin:0
+}
+
+.ft-famchips .ft-chip.on{
+    outline:2px solid var(--fg)
+}
+
+.ft-famchips i{
+    width:10px;
+    height:10px;
+    border-radius:3px;
+    display:inline-block
+}
+
+.ft-formactions{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap
+}
+
+.ft-formactions button:disabled{
+    opacity:.5
+}
+
+.ft-hint{
+    margin:0;
+    font-size:13px;
+    color:var(--mut)
+}
+
+.ft-confirm p{
+    margin:12px 0
+}
+
+.ft-toast{
+    position:fixed;
+    left:50%;
+    bottom:20px;
+    transform:translateX(-50%);
+    z-index:30;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    flex-wrap:wrap;
+    max-width:92vw;
+    padding:10px 14px;
+    border-radius:10px;
+    color:#fff;
+    font-size:14px;
+    box-shadow:0 4px 16px rgba(0,0,0,.3)
+}
+
+.ft-toast.ok{
+    background:#1f7a3d
+}
+
+.ft-toast.bad{
+    background:#b3261e
+}
+
+.ft-toast small{
+    width:100%;opacity:.9
+}
+
+.ft-toast button{
+    border:0;
+    background:none;
+    color:#fff;
+    font-size:18px;
+    margin-left:auto
+}
+
+.ft-errorpage{
+    margin:60px auto;
+    max-width:460px;
+    padding:0 16px;
+    text-align:center
+}
+
+.ft-errcode{
+    font-size:28px;
+    font-weight:700;
+    margin:0 0 8px;
+    color:var(--mut)
+}
+
+.ft-errorpage a{
+    color:var(--fg)
+}
+
+.ft-errorpage button{
+    padding:6px 12px;
+    border:1px solid var(--bd);
+    border-radius:8px;
+    background:var(--card)
+}

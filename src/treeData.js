@@ -1,8 +1,5 @@
-// Converts the in-memory tree to plain documents and back.
-// No Firebase imports here, so the seed script and the app can both use it.
 import { tree, families } from './familytree.js';
 
-// tree -> { families: [], marriages: [], people: [] }   (every item has an `id`)
 export function treeToDocs() {
   const mid = new Map();
   tree.marriageList.forEach(m => mid.set(m, `${m.partners[0].id}__${m.partners[1].id}`));
@@ -16,12 +13,11 @@ export function treeToDocs() {
       families: p.families,
       parentKind: !p.parent ? null : p.parent.partners ? 'marriage' : 'person',
       parentId: !p.parent ? null : p.parent.partners ? mid.get(p.parent) : p.parent.id,
-      seq: i,                       // keeps sibling / layout order stable
+      seq: i,                 
     })),
   };
 }
 
-// documents -> the live `tree` and `families` objects (replaces whatever was there)
 export function buildTree({ families: famDocs, marriages, people }) {
   tree.clear();
   Object.keys(families).forEach(k => delete families[k]);
@@ -32,7 +28,6 @@ export function buildTree({ families: famDocs, marriages, people }) {
   let waitingP = [...people].sort((a, b) => a.seq - b.seq);
   let waitingM = [...marriages].sort((a, b) => a.seq - b.seq);
 
-  // parents have to exist before their children, so keep making passes until nothing is left
   let progress = true;
   while ((waitingP.length || waitingM.length) && progress) {
     progress = false;
@@ -40,6 +35,7 @@ export function buildTree({ families: famDocs, marriages, people }) {
       const [a, b] = d.partnerIds.map(id => tree.people.get(id));
       if (!a || !b) return true;
       const m = tree.marry(a, b);
+      m.id = d.id; m.seq = d.seq;                 // editing needs these
       byMarriage.set(d.id, m); seq.set(m, d.seq); progress = true;
       return false;
     });
@@ -51,6 +47,7 @@ export function buildTree({ families: famDocs, marriages, people }) {
         if (!parent) return true;
         p = tree.addChild(parent, d.id, d.name, d.families);
       }
+      p.seq = d.seq;
       seq.set(p, d.seq); progress = true;
       return false;
     });
@@ -60,7 +57,6 @@ export function buildTree({ families: famDocs, marriages, people }) {
     throw new Error(`Some records point at a missing parent or partner: ${names}`);
   }
 
-  // put everything back in its saved order (layout depends on it)
   const by = (a, b) => seq.get(a) - seq.get(b);
   tree.people = new Map([...tree.people.entries()].sort((a, b) => by(a[1], b[1])));
   tree.marriageList.sort(by);
