@@ -1,6 +1,6 @@
 I used Claude (Sonnet 5.5) to implement my ideas about rendering the already built family tree through React. 
 
-Files generated using AI:
+Files partially generated using AI:
 - TreeLayout.js
 - FamilyTreeApp.jsx
 - FamilyTreeApp.css

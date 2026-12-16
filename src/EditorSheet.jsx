@@ -83,7 +83,6 @@ function Confirm({ text, blocked, onYes, onNo, saving }) {
   );
 }
 
-/* ── the three "add" forms ── */
 function AddLittleForm({ preset }) {
   const { save, saving } = useEditor();
   const fixed = !!preset.marriageId;              
@@ -179,7 +178,6 @@ function AddSpouseForm({ preset }) {
   );
 }
 
-/* ── the three "edit" forms ── */
 function EditPersonForm({ preset }) {
   const { save, saving } = useEditor();
   const person = tree.people.get(preset.personId);

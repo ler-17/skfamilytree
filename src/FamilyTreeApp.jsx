@@ -7,6 +7,7 @@ import useTreeData from './useTreeData.js';
 import AdminPage from './AdminPage.jsx';
 import useAdmin from './useAdmin.js';
 import ErrorPage from './ErrorPage.jsx';
+import RelatedPage from './RelatedPage.jsx';
 import { EditorProvider } from './EditorProvider.jsx';
 import { useEditor } from './editorContext.js';
 import { PersonActions, MarriageActions, FamActions } from './EditActions.jsx';
@@ -59,6 +60,7 @@ function SearchBox({ onPick }) {
 
 const famColor = (f) => families[f].color || families[families[f].blendOf?.[0]]?.color;
 
+// search box for fams: shows every fam when tapped, narrows as you type
 function FamPicker({ ids, counts, fam, onPick }) {
   const [q, setQ] = useState('');
   const [open, setOpen] = useState(false);
@@ -89,7 +91,8 @@ function FamPicker({ ids, counts, fam, onPick }) {
   );
 }
 
-const TOOLBAR_H = 64;  
+/* ───────────── full-screen pan/zoom view ───────────── */
+const TOOLBAR_H = 64;   // room for the floating search bar
 function FullView({ version }) {
   const ed = useEditor();
   const editing = ed.editing;
@@ -98,12 +101,12 @@ function FullView({ version }) {
   const pts = useRef(new Map());
   const drag = useRef({ moved: 0, target: null, pinch: 0 });
   const [v, setV] = useState({ x: 0, y: 0, k: 0.1 });
-  const [selId, setSelId] = useState(null);        
+  const [selId, setSelId] = useState(null);          // ids, so the selection survives a data reload
   const [selM, setSelM] = useState(null);
   const sel = (selId && tree.people.get(selId)) || null;
   const selMarriage = (selM && tree.marriageList.find(m => m.id === selM)) || null;
   const didFit = useRef(false);
-  const fitted = useRef(true);     
+  const fitted = useRef(true);      // true until the person pans, zooms or jumps somewhere
   const lastSize = useRef(null);
 
   const fit = useCallback(() => {
@@ -116,14 +119,15 @@ function FullView({ version }) {
       y: TOOLBAR_H + (r.height - TOOLBAR_H - L.height * k) / 2,
     });
   }, [L]);
-  useEffect(() => { if (!didFit.current) { didFit.current = true; fit(); } }, [fit]); 
+  useEffect(() => { if (!didFit.current) { didFit.current = true; fit(); } }, [fit]);   // fit once, never on later edits
 
+  // keep the tree centered when the window is resized
   useEffect(() => {
     const ro = new ResizeObserver(([entry]) => {
       const { width, height } = entry.contentRect;
       const last = lastSize.current;
       lastSize.current = { width, height };
-      if (!last) return;                   
+      if (!last) return;                       // first call just records the starting size
       if (fitted.current) fit();
       else setV(o => ({ ...o, x: o.x + (width - last.width) / 2, y: o.y + (height - last.height) / 2 }));
     });
@@ -141,7 +145,7 @@ function FullView({ version }) {
   }, []);
   const zoomCenter = (f) => { const r = box.current.getBoundingClientRect(); zoomAt(r.width / 2, r.height / 2, f); };
 
-  useEffect(() => {   
+  useEffect(() => {          // wheel needs a non-passive listener
     const el = box.current;
     const onWheel = (e) => {
       e.preventDefault();
@@ -166,7 +170,7 @@ function FullView({ version }) {
       drag.current.moved += Math.abs(cur.x - prev.x) + Math.abs(cur.y - prev.y);
       if (drag.current.moved >= 6) fitted.current = false;
       setV(o => ({ ...o, x: o.x + cur.x - prev.x, y: o.y + cur.y - prev.y }));
-    } else if (m.size === 2) {  
+    } else if (m.size === 2) {   // pinch
       const [a, b] = [...m.values()];
       const d = Math.hypot(a.x - b.x, a.y - b.y);
       const r = box.current.getBoundingClientRect();
@@ -198,6 +202,7 @@ function FullView({ version }) {
     });
   };
 
+  // highlight: ancestors, descendants, and spouses of the selected person
   const hi = useMemo(() => {
     if (!sel) return null;
     const s = new Set([sel]);
@@ -285,6 +290,7 @@ function FullView({ version }) {
   );
 }
 
+/* ───────────── mobile: one fam at a time ───────────── */
 function MobileView({ version }) {
   const ed = useEditor();
   const editing = ed.editing;
@@ -295,11 +301,12 @@ function MobileView({ version }) {
   }, [version]);
   const ids = Object.keys(families).filter(f => editing || counts[f]);
   const [famState, setFam] = useState('la');
-  const fam = ids.includes(famState) ? famState : ids[0]; 
-  const [over, setOver] = useState({});     
+  const fam = ids.includes(famState) ? famState : ids[0];   // falls back if a fam was deleted
+  const [over, setOver] = useState({});      // person id -> forced open/closed
   const [focus, setFocus] = useState(null);
   const treeRef = useRef(null);
 
+  // outline = members of this fam, each hung under one member parent
   const outline = useMemo(() => {
     const mem = everyone().filter(p => p.families.includes(fam));
     const set = new Set(mem);
@@ -324,7 +331,7 @@ function MobileView({ version }) {
     return () => clearTimeout(t);
   }, [fam, focus, outline]);
 
-  useEffect(() => {         
+  useEffect(() => {          // picking a fam starts the list back at the top
     if (!focus && treeRef.current) treeRef.current.scrollTop = 0;
   }, [fam, focus]);
 
@@ -371,6 +378,8 @@ function MobileView({ version }) {
   );
 }
 
+/* ───────────── shell ───────────── */
+// tiny hash router: "#/admin" is the sign-in page, anything else is the tree
 function useRoute() {
   const get = () => window.location.hash.replace(/^#/, '') || '/';
   const [route, setRoute] = useState(get);
@@ -399,7 +408,7 @@ export default function FamilyTreeApp() {
   const { ready, error, errorCode, version } = useTreeData();
   const { isAdmin } = useAdmin();
   const onAdmin = route.startsWith('/admin');
-  const known = route === '/' || route === '/admin' || route === '/admin/signup';
+  const known = ['/', '/admin', '/admin/signup', '/related'].includes(route);
 
   let body;
   if (!known) body = <ErrorPage code={404} />;
@@ -407,6 +416,7 @@ export default function FamilyTreeApp() {
   else if (error) body = <ErrorPage code={errorCode || 'load-failed'} title="Couldn’t load the tree" message={error} />;
   else if (!ready) body = <p className="ft-status">Loading the tree…</p>;
   else if (tree.people.size === 0) body = <p className="ft-status">The tree is empty. Run the seed script to upload it.</p>;
+  else if (route === '/related') body = <RelatedPage />;
   else body = mobile ? <MobileView version={version} /> : <FullView version={version} />;
 
   return (
@@ -416,8 +426,9 @@ export default function FamilyTreeApp() {
           <h1>Sigma Kappa Mu Family Tree</h1>
           <nav className="ft-nav">
             <a className="ft-credit" href="https://open-meteo.com/">Weather data by Open-Meteo.com</a>
-            {!onAdmin && known && <EditToggle />}
-            {onAdmin ? <a href="#/">← Back to the tree</a> : <a href="#/admin">Admin</a>}
+            {route === '/' && <EditToggle />}
+            {route !== '/related' && <a href="#/related">How are we related?</a>}
+            {route === '/' ? <a href="#/admin">Admin</a> : <a href="#/">← Back to the tree</a>}
           </nav>
         </header>
         {body}

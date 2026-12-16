@@ -5,9 +5,9 @@ import './Editor.css';
 
 export function EditorProvider({ isAdmin, children }) {
   const [editing, setEditing] = useState(false);
-  const [sheet, setSheet] = useState(null);       // { form, preset }
+  const [sheet, setSheet] = useState(null);       
   const [saving, setSaving] = useState(false);
-  const [toast, setToast] = useState(null);      // { ok, text, code? }
+  const [toast, setToast] = useState(null);     
   const on = isAdmin && editing;
 
   useEffect(() => { if (!isAdmin) setEditing(false); }, [isAdmin]);
@@ -26,7 +26,6 @@ export function EditorProvider({ isAdmin, children }) {
     sheet,
     open: (form, preset = {}) => setSheet({ form, preset }),
     close: () => setSheet(null),
-    // runs a change; closes the form and shows a message either way
     async save(fn) {
       setSaving(true);
       try {
