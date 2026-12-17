@@ -1,12 +1,17 @@
-I used Claude (Sonnet 5.5) to implement my ideas about rendering the already built family tree through React. 
+I used Claude (Sonnet 5.5) to implement my ideas about rendering the already built family tree through React. The "How are we Related" feature was also generated using Antigravity agentive coding. 
 
 Files partially generated using AI:
 - TreeLayout.js
 - FamilyTreeApp.jsx
 - FamilyTreeApp.css
 
-*Note: FamilyTreeApp.css was generated to create a baseline for editing. I will edit it with minimal (ideally no) AI 
-assistance in later commits to incorporate API calls for styling changes, be more responsive, and look more like how 
+Files generated using agentive coding:
+- related.css
+- RelatedPage.jsx
+- relations.js
+
+
+*Note: FamilyTreeApp.css was initially generated to create a baseline for editing. I edited it later without AI assistance in later commits to incorporate API calls for styling changes, be more responsive, and look more like how 
 I envisioned my website to look. 
 
 AI transcripts:
